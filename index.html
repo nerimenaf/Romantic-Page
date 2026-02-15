@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Across the Miles | For My Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .card-container {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 16rem;
+            width: 100%;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-container.flipped .card-inner, 
+        .card-container:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .card-front {
+            background-color: #fb7185;
+            color: white;
+            z-index: 2;
+        }
+        .card-back {
+            background-color: #fff1f2;
+            color: #be123c;
+            transform: rotateY(180deg);
+            border: 2px solid #fecdd3;
+        }
+        /* Scroll Reveal for Timeline */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-[#fff5f5] text-gray-800 font-['Montserrat'] overflow-x-hidden">
+
+    <!-- Section 1: Map of Our Hearts -->
+    <section class="min-h-screen flex flex-col items-center justify-center p-8 bg-white text-center">
+        <h1 class="font-['Dancing_Script'] text-6xl text-rose-500 mb-6">Distance Means So Little...</h1>
+        <div class="relative w-full max-w-4xl h-80 bg-rose-50 rounded-3xl border border-rose-100 flex items-center justify-center overflow-hidden shadow-inner mb-12">
+            <svg viewBox="0 0 800 400" class="w-full h-full">
+                <circle cx="200" cy="200" r="10" class="fill-rose-400 animate-pulse" />
+                <circle cx="600" cy="200" r="10" class="fill-rose-400 animate-pulse" />
+                <path d="M 200 200 Q 400 100 600 200" fill="transparent" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />
+                <text x="160" y="250" class="font-['Dancing_Script'] text-2xl fill-rose-600">Bizerte</text>
+                <text x="560" y="250" class="font-['Dancing_Script'] text-2xl fill-rose-600">Gabes</text>
+            </svg>
+        </div>
+        <div class="animate-bounce text-rose-400 cursor-pointer" onclick="document.getElementById('journey').scrollIntoView()">
+            <i data-lucide="chevron-down" class="w-10 h-10"></i>
+        </div>
+    </section>
+
+    <!-- Section 2: Our Journey (Restored) -->
+    <section id="journey" class="py-20 bg-[#fff5f5]">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-5xl text-center font-['Dancing_Script'] text-rose-500 mb-20">Our Virtual Memory Lane</h2>
+            
+            <div class="relative border-l-2 border-rose-200 ml-4 md:mx-auto pl-8">
+                <!-- Milestone 1 -->
+                <div class="mb-16 reveal">
+                    <div class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-rose-500 border-4 border-white"></div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-rose-100">
+                        <span class="text-rose-400 font-bold uppercase tracking-widest text-sm">December 27, 2020</span>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-700">Our First Photo❤️</h3>
+                        <p class="text-gray-500 italic mb-6">Where It All Began</p>
+                        <div class="rounded-xl overflow-hidden h-64 shadow-inner">
+                             <img src="img1.jpg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="mb-16 reveal">
+                    <div class="absolute -left-[9px] mt-1.5 w-4 h-4 rounded-full bg-rose-500 border-4 border-white"></div>
+                    <div class="bg-white p-8 rounded-2xl shadow-md border border-rose-100">
+                        <span class="text-rose-400 font-bold uppercase tracking-widest text-sm">August 7, 2025</span>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-700">Our Latest Memory💕</h3>
+                        <p class="text-gray-500 italic mb-6">And We're Still Writing Our Story...</p>
+                        <div class="rounded-xl overflow-hidden h-64 shadow-inner">
+                             <img src="img2.jpg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Reasons Why I Love You -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-5xl font-['Dancing_Script'] text-rose-500 mb-16">Reasons Why I Love You</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="card-container" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <i data-lucide="mail" class="w-16 h-16 mb-4"></i>
+                            <span class="text-xl font-bold uppercase tracking-widest">Open Me</span>
+                        </div>
+                        <div class="card-back">
+                            <p class="font-['Dancing_Script'] text-3xl italic">I don’t always have the perfect words to explain how much you mean to me, but...Loving you is my favorite thing, and I wouldn’t trade what we have for anything.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-container" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <i data-lucide="heart" class="w-16 h-16 mb-4"></i>
+                            <span class="text-xl font-bold uppercase tracking-widest">A Secret</span>
+                        </div>
+                        <div class="card-back">
+                            <p class="font-['Dancing_Script'] text-3xl italic">I love how you support every dream I have.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-container" onclick="this.classList.toggle('flipped')">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <i data-lucide="sparkles" class="w-16 h-16 mb-4"></i>
+                            <span class="text-xl font-bold uppercase tracking-widest">Click Here</span>
+                        </div>
+                        <div class="card-back">
+                            <p class="font-['Dancing_Script'] text-3xl italic">I don't know what the future holds but I know I want to spend it with you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 bg-rose-50 text-center text-rose-400">
+        <p class="font-['Dancing_Script'] text-3xl mb-4">Always Yours,</p>
+        <p class="text-xs uppercase tracking-[0.3em] font-semibold opacity-60">Built with Love • 2026</p>
+    </footer>
+
+    <script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Check on load
+    </script>
+</body>
+</html>
